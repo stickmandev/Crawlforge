@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.env
+.python-version
+
+# Testing / coverage
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+coverage.xml
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Node / dashboard
+node_modules/
+.next/
+out/
+dashboard/.env.local
+dashboard/tsconfig.tsbuildinfo
+dashboard/test-results/
+dashboard/playwright-report/
+dashboard/blob-report/
+dashboard/playwright/.cache/
+
+# Local data
+*.db
+*.sqlite3
+data/
+logs/
+examples/.browser_example/

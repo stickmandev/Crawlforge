@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>CrawlForge Fixture Page</title>
+  </head>
+  <body>
+    <h1 id="title">Hello from fixture</h1>
+    <p class="status">ready</p>
+    <a id="docs" href="/docs">Documentation</a>
+    <script>
+      document.body.setAttribute("data-js", "enabled");
+      const el = document.createElement("p");
+      el.id = "dynamic";
+      el.textContent = "rendered-by-js";
+      document.body.appendChild(el);
+    </script>
+  </body>
+</html>

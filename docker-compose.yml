@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: crawlforge-postgres
+    environment:
+      POSTGRES_USER: crawlforge
+      POSTGRES_PASSWORD: crawlforge
+      POSTGRES_DB: crawlforge
+    ports:
+      - "15432:5432"
+    volumes:
+      - crawlforge_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crawlforge -d crawlforge"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: crawlforge-redis
+    ports:
+      - "16379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    container_name: crawlforge-api
+    environment:
+      APP_ENV: development
+      APP_HOST: 0.0.0.0
+      APP_PORT: 8787
+      DATABASE_URL: postgresql+asyncpg://crawlforge:crawlforge@postgres:5432/crawlforge
+      DATABASE_URL_SYNC: postgresql://crawlforge:crawlforge@postgres:5432/crawlforge
+      REDIS_URL: redis://redis:6379/0
+      ALLOW_PRIVATE_NETWORKS: "false"
+      CORS_ORIGINS: http://localhost:3737
+      LOG_LEVEL: INFO
+    ports:
+      - "8787:8787"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    profiles:
+      - full
+
+volumes:
+  crawlforge_pgdata:

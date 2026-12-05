@@ -1,0 +1,27 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    APP_HOST=0.0.0.0 \
+    APP_PORT=8787
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY backend/pyproject.toml backend/README.md ./backend/
+COPY backend/crawlforge ./backend/crawlforge
+COPY backend/alembic.ini ./backend/alembic.ini
+COPY backend/alembic ./backend/alembic
+COPY docker/entrypoint.api.sh /entrypoint.api.sh
+
+WORKDIR /app/backend
+RUN pip install --no-cache-dir -e . \
+    && chmod +x /entrypoint.api.sh
+
+EXPOSE 8787
+
+ENTRYPOINT ["/entrypoint.api.sh"]
