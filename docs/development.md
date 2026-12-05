@@ -136,11 +136,9 @@ cd dashboard && node scripts/capture-screenshots.mjs
 - [ ] Dashboard `npm run build`
 - [ ] No secrets in git status
 
-## Current milestone
+## Current status
 
-Milestone 7 — release readiness (SSRF hardening, e2e, Docker, OSS docs, v0.1.0).
-
-
+v0.1.0 is out: SSRF hardening, e2e coverage, Docker Compose, and the first public docs pass.
 
 
 
