@@ -153,6 +153,7 @@ dashboard/            # Next.js operational UI
 
 ## Documentation
 
+- [Article: scraping ops & observability](./docs/article-crawlforge-observability.md) — draft for Dev.to / Hashnode
 - [Development](./docs/development.md)
 - [Architecture](./docs/architecture.md)
 - [Configuration](./docs/configuration.md)
